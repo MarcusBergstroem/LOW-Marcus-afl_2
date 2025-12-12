@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <string.h>
+
 #include "perms.h"
 
 int main(void) {
@@ -12,11 +14,11 @@ int main(void) {
     goodbye_txt.bits = USER_READ | USER_WRITE | USER_EXECUTE | GROUP_READ | OTHERS_READ;
 
     char *ny_perms = ny_fmt_perms(goodbye_txt);
-    printf("goodbye.txt bits er: %o\n", goodbye_txt.bits);
 
 
-    char *perms = fmt_perms(hello_txt);
-    printf("hello.txt har rettighederne %s\n", perms);
+
+    //char *perms = fmt_perms(hello_txt);
+    //printf("hello.txt har rettighederne %s\n", perms);
 
     // TODO: Lav en masse tests
 
@@ -33,6 +35,14 @@ int main(void) {
     }
 
 
+    // Tester for om ny_fmt_perms fungerer
+    printf("\n-- ny_fmt_perms TEST --\n");
+    printf("goodbye.txt har disse rettigheder 744\n");
+    char *expected = "-rwxr--r--";
+    printf("Forventet resultat: %s\n", expected);
+    printf("goodbye.txt rettigheder er: %s\n", ny_perms);
+    const char *result = !strcmp(expected, ny_perms) ? "Test succesfuld\n" : "Test fejlet\n";
+    printf(result);
 
     return 0;
 }

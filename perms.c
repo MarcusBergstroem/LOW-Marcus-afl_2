@@ -28,12 +28,25 @@ char *fmt_perms(struct perms_t perms) {
 
 
 char *ny_fmt_perms(struct ny_perms_t perms) {
-    char *out = malloc(4 * sizeof(char));
+    char *out = malloc(11 * sizeof(char));
+
 
     // TODO: Find bits'ene inde i 'perms'
+    out[0] = '-';
 
+    out[1] = perms.bits & USER_READ ? 'r' : '-';
+    out[2] = perms.bits & USER_WRITE ? 'w' : '-';
+    out[3] = perms.bits & USER_EXECUTE ? 'x' : '-';
 
-    out[4] = '\0';
+    out[4] = perms.bits & GROUP_READ ? 'r' : '-';
+    out[5] = perms.bits & GROUP_WRITE ? 'w' : '-';
+    out[6] = perms.bits & GROUP_EXECUTE ? 'x' : '-';
+
+    out[7] = perms.bits & OTHERS_READ ? 'r' : '-';
+    out[8] = perms.bits & OTHERS_WRITE ? 'w' : '-';
+    out[9] = perms.bits & OTHERS_EXECUTE ? 'x' : '-';
+
+    out[10] = '\0';
 
     return out;
 }
